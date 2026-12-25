@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Mom &amp; Dad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #0b132b, #1c2541, #3a506b);
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    #snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 30;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.85);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffd166;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(255, 209, 102, 0.25);
+    }
+
+    .music-btn.is-playing {
+      background: #ef476f;
+      color: #ffffff;
+      border-color: #fff3b0;
+    }
+
+    .wish-header {
+      position: absolute;
+      top: 68px;
+      text-align: center;
+      z-index: 5;
+      padding: 0 16px;
+    }
+
+    .wish-header h1 {
+      font-size: 2.4rem;
+      color: #ffd166;
+      animation: glow 2s infinite alternate;
+    }
+
+    .wish-header p {
+      margin-top: 8px;
+      font-size: 1.08rem;
+      color: #e0fbfc;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hint {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #fff3b0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffd166, 0 0 20px #ef476f; }
+      to { text-shadow: 0 0 25px #ffd166, 0 0 40px #f78c6b; }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .tree-container {
+      position: relative;
+      width: 340px;
+      height: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .star {
+      font-size: 3.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
+      margin-bottom: -18px;
+      z-index: 6;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.18); }
+    }
+
+    .tree-layer {
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #1b5e20;
+      position: relative;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .layer1 {
+      border-left-width: 85px;
+      border-right-width: 85px;
+      border-bottom-width: 120px;
+      z-index: 4;
+      border-bottom-color: #2e7d32;
+    }
+
+    .layer2 {
+      border-left-width: 120px;
+      border-right-width: 120px;
+      border-bottom-width: 150px;
+      margin-top: -55px;
+      z-index: 3;
+      border-bottom-color: #256b29;
+    }
+
+    .layer3 {
+      border-left-width: 155px;
+      border-right-width: 155px;
+      border-bottom-width: 180px;
+      margin-top: -70px;
+      z-index: 2;
+      border-bottom-color: #1b5e20;
+    }
+
+    .trunk {
+      width: 55px;
+      height: 60px;
+      background: #5d4037;
+      border-radius: 0 0 6px 6px;
+      z-index: 1;
+    }
+
+    .photo-ornament {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border-radius: 50%;
+      border: 3px solid #ffd166;
+      box-shadow: 0 0 15px rgba(255, 209, 102, 0.8), 0 4px 10px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      background: #ffffff;
+    }
+
+    .photo-ornament img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-ornament:hover {
+      transform: scale(1.25);
+      z-index: 20;
+      box-shadow: 0 0 25px #ffffff, 0 0 40px #ffd166;
+    }
+
+    .p1 { top: 115px; left: 136px; }
+    .p2 { top: 200px; left: 85px; }
+    .p3 { top: 200px; right: 85px; }
+    .p4 { top: 300px; left: 60px; }
+    .p5 { top: 300px; right: 60px; }
+
+    .snowman {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      animation: bounce 3s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hat {
+      width: 46px;
+      height: 36px;
+      background: #222222;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hat::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -12px;
+      width: 70px;
+      height: 8px;
+      background: #d62828;
+      border-radius: 4px;
+    }
+
+    .head {
+      width: 70px;
+      height: 70px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .eye {
+      width: 8px;
+      height: 8px;
+      background: #222222;
+      border-radius: 50%;
+      position: absolute;
+      top: 22px;
+    }
+
+    .eye.left { left: 18px; }
+    .eye.right { right: 18px; }
+
+    .nose {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 18px solid #f77f00;
+      position: absolute;
+      top: 34px;
+      left: 32px;
+    }
+
+    .scarf {
+      width: 66px;
+      height: 14px;
+      background: #d62828;
+      border-radius: 8px;
+      margin-top: -6px;
+      z-index: 4;
+      position: relative;
+    }
+
+    .body {
+      width: 105px;
+      height: 105px;
+      background: #ffffff;
+      border-radius: 50%;
+      margin-top: -8px;
+      box-shadow: inset -10px -10px 18px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .button {
+      width: 10px;
+      height: 10px;
+      background: #222222;
+      border-radius: 50%;
+    }
+
+    .ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 45px;
+      background: #f8f9fa;
+      border-radius: 50% 50% 0 0 / 25px 25px 0 0;
+      z-index: 2;
+      box-shadow: 0 -4px 15px rgba(255, 255, 255, 0.4);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      width: min(420px, 100%);
+      background: linear-gradient(160deg, #162238, #0f172a);
+      border: 2px solid rgba(255, 209, 102, 0.85);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(255, 209, 102, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-photo {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ffd166;
+      margin: 4px auto 16px;
+      display: block;
+    }
+
+    .modal-card h2 {
+      font-size: 1.35rem;
+      color: #ffd166;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #f1faee;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <button class="music-btn" id="musicToggle" type="button" aria-pressed="false">
+    Play Music
+  </button>
+
+  <div class="wish-header">
+    <h1>Merry Christmas</h1>
+    <p>Wishing Mom and Dad endless health, peace, and joy.</p>
+    <span class="hint">Tap anywhere to start music, and click any photo for the wish</span>
+  </div>
+
+  <div class="scene">
+    <div class="tree-container">
+      <div class="star">&#9733;</div>
+      <div class="tree-layer layer1"></div>
+      <div class="tree-layer layer2"></div>
+      <div class="tree-layer layer3"></div>
+      <div class="trunk"></div>
+
+      <button class="photo-ornament p1" type="button"
+        data-src="photo_2026-12-25_09-16-42.jpg"
+        data-title="For Mom and Dad"
+        data-wish="May every season bring you good health, calm days, and warm smiles.">
+        <img src="photo_2026-12-25_09-16-42.jpg" alt="Memory 1" />
+      </button>
+
+      <button class="photo-ornament p2" type="button"
+        data-src="photo_2026-12-25_09-16-44.jpg"
+        data-title="Cherished Memory"
+        data-wish="Thank you for every sacrifice and every quiet moment you made feel like home.">
+        <img src="photo_2026-12-25_09-16-44.jpg" alt="Memory 2" />
+      </button>
+
+      <button class="photo-ornament p3" type="button"
+        data-src="photo_2026-12-25_09-16-46.jpg"
+        data-title="Endless Gratitude"
+        data-wish="Your patience and kindness shaped who I am today. I am always grateful.">
+        <img src="photo_2026-12-25_09-16-46.jpg" alt="Memory 3" />
+      </button>
+
+      <button class="photo-ornament p4" type="button"
+        data-src="photo_2026-12-25_09-16-49.jpg"
+        data-title="Holiday Blessing"
+        data-wish="Wishing you safe travels, restful nights, and all the blessings of Christmas.">
+        <img src="photo_2026-12-25_09-16-49.jpg" alt="Memory 4" />
+      </button>
+
+      <button class="photo-ornament p5" type="button"
+        data-src="photo_2026-12-25_09-16-52.jpg"
+        data-title="Forever Family"
+        data-wish="Here is to many more years together, celebrating side by side.">
+        <img src="photo_2026-12-25_09-16-52.jpg" alt="Memory 5" />
+      </button>
+    </div>
+
+    <div class="snowman">
+      <div class="hat"></div>
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+      <div class="scarf"></div>
+      <div class="body">
+        <div class="button"></div>
+        <div class="button"></div>
+        <div class="button"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ground"></div>
+
+  <div class="modal-backdrop" id="wishModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close">&times;</button>
+      <img class="modal-photo" id="modalPhoto" alt="Selected memory" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalWish"></p>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 120 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.5 + 1.2,
+      d: Math.random() * 1.2 + 0.4,
+      swing: Math.random() * Math.PI * 2,
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      for (const f of flakes) {
+        f.y += f.d;
+        f.swing += 0.015;
+        f.x += Math.sin(f.swing) * 0.6;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    const ornaments = document.querySelectorAll(".photo-ornament");
+    const modal = document.getElementById("wishModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const modalPhoto = document.getElementById("modalPhoto");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalWish = document.getElementById("modalWish");
+
+    ornaments.forEach((button) => {
+      button.addEventListener("click", () => {
+        modalPhoto.src = button.dataset.src;
+        modalPhoto.alt = button.dataset.title || "Memory photo";
+        modalTitle.textContent = button.dataset.title || "Merry Christmas";
+        modalWish.textContent = button.dataset.wish || "";
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeWishModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeModalBtn.addEventListener("click", closeWishModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeWishModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWishModal(); });
+
+    const musicToggleBtn = document.getElementById("musicToggle");
+    const mp3Audio = new Audio("music.mp3");
+    mp3Audio.loop = true;
+    mp3Audio.volume = 1.0;
+
+    let useMp3 = false;
+    let audioCtx = null;
+    let isPlaying = false;
+    let manuallyStopped = false;
+    let noteIndex = 0;
+    let noteTimer = null;
+
+    const JINGLE_BELLS = [
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5],
+      [659.25, 4],
+      [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+      [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+      [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1],
+      [587.33, 2], [783.99, 2],
+    ];
+
+    mp3Audio.addEventListener("canplaythrough", () => { useMp3 = true; });
+
+    function playTone(freq, beats) {
+      if (!audioCtx || !isPlaying || useMp3) return;
+      const duration = beats * 0.34;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.92);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+
+      noteTimer = setTimeout(() => {
+        if (!isPlaying || useMp3) return;
+        noteIndex = (noteIndex + 1) % JINGLE_BELLS.length;
+        const [nextFreq, nextBeats] = JINGLE_BELLS[noteIndex];
+        playTone(nextFreq, nextBeats);
+      }, duration * 1000);
+    }
+
+    async function startMusic() {
+      manuallyStopped = false;
+      isPlaying = true;
+      musicToggleBtn.textContent = "Stop Music";
+      musicToggleBtn.classList.add("is-playing");
+      musicToggleBtn.setAttribute("aria-pressed", "true");
+
+      try {
+        await mp3Audio.play();
+        useMp3 = true;
+        return;
+      } catch (e) {
+        useMp3 = false;
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      const [freq, beats] = JINGLE_BELLS[noteIndex];
+      playTone(freq, beats);
+    }
+
+    function stopMusic(byUser = true) {
+      if (byUser) manuallyStopped = true;
+      isPlaying = false;
+      clearTimeout(noteTimer);
+      mp3Audio.pause();
+      musicToggleBtn.textContent = "Play Music";
+      musicToggleBtn.classList.remove("is-playing");
+      musicToggleBtn.setAttribute("aria-pressed", "false");
+    }
+
+    musicToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) stopMusic(true);
+      else startMusic();
+    });
+
+    document.addEventListener("pointerdown", () => {
+      if (!isPlaying && !manuallyStopped) {
+        startMusic();
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
